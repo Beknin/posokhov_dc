@@ -1,6 +1,6 @@
 import sys
 sys.path.append("../src")
-from math_demo import (add, add_with_bug, calculate_tax_with_bug)
+from math_demo import (add, add_with_bug, calculate_tax_with_bug, calculate_tax)
 
 def test_addition():
     assert add(2, 2) == 4
@@ -29,7 +29,7 @@ def test_addition_commutative():
     assert add(7, -6) == 1
     print("Test BASIC ADDITION COMMUTATIVE passed")
 
-def test_tax_calculation():
+def test_tax_calculation_pesticised():
     assert calculate_tax_with_bug(1000) == 150.0
     assert calculate_tax_with_bug(100) == 15.0
     assert calculate_tax_with_bug(10) == 1.5
@@ -37,6 +37,16 @@ def test_tax_calculation():
     assert calculate_tax_with_bug(245) == 36.75
     assert calculate_tax_with_bug(-200) == -30.0
     assert calculate_tax_with_bug(0) == 0.0
+    print("Test TAX CALCULATION PESTICIDE passed")
+
+def test_tax_calculation():
+    assert calculate_tax(1000) == 150.0
+    assert calculate_tax(100) == 15.0
+    assert calculate_tax(10) == 1.5
+    assert calculate_tax(1) == 0.15
+    assert calculate_tax(245) == 36.75
+    assert calculate_tax(-200) == -30.0
+    assert calculate_tax(0) == 0.0
     print("Test TAX CALCULATION passed")
 
 if __name__ == "__main__":
