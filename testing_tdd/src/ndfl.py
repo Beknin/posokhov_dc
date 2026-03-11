@@ -1,7 +1,11 @@
 def calculate_ndfl_tax(income):
-    if income < 2_400_000:
-        return income * 0.13
-    elif income < 5_000_000:
-        return 2_400_000 * 0.13 + (income - 2_400_000) * 0.15
-    elif income < 20_000_000:
-        return 2_400_000 * 0.13 + 2_600_000 * 0.15 + (income - 5_000_000) * 0.18
+    tiers = [
+        (0.0, 0.0, 0.13),
+        (2_400_000.0, 312_000.0, 0.15),
+        (5_000_000.0, 702_000.0, 0.18),
+    ]
+
+    for start, additive, rate in tiers[::-1]:
+        if income > start:
+            return additive + (income - start) * rate
+    return
