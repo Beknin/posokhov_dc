@@ -1,0 +1,7 @@
+requests
+numpy
+fastapi
+pytest
+mypy
+black
+pytest-cov
