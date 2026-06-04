@@ -1,4 +1,4 @@
-.PHONY: create-structure install-dep install test-pytest test:
+.PHONY: create-structure install-dep install test-pytest test
 
 create-structure:
 	mkdir -p src tests docs
