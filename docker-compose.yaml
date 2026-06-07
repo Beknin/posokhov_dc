@@ -6,15 +6,25 @@ services:
     networks:
       - service-net
 
+  discount-service:
+    build: ./discount_service
+    ports:
+      - "8003:8000"
+    networks:
+      - service-net
+
   order-service:
     build: ./order_service
     ports: 
       - "8002:8000"
     environment:
       PRODUCT_SERVICE_URL: http://product-service:8000
+      DISCOUNT_SERVICE_URL: http://discount-service:8000
       DATABASE_URL: postgres://app:app@db:5432/orders
     depends_on:
       product-service:
+        condition: service_started
+      discount-service:
         condition: service_started
       db:
         condition: service_healthy
