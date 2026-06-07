@@ -5,6 +5,7 @@ services:
       - "8001:8000"
     networks:
       - service-net
+    container_name: product-service
 
   discount-service:
     build: ./discount_service
@@ -12,6 +13,7 @@ services:
       - "8003:8000"
     networks:
       - service-net
+    container_name: discount-service
 
   order-service:
     build: ./order_service
@@ -30,6 +32,7 @@ services:
         condition: service_healthy
     networks:
       - service-net
+    container_name: order-service
 
   db: 
     image: postgres:16
