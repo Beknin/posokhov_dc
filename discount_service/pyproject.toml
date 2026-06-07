@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "discount-service"
+version = "0.1.0"
+description = "Discount calculation service"
+authors = ["Ivan Posokhov <iposohov10@gmail.com>"]
+packages = [{ include = "app", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.6"}
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

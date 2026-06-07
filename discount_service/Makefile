@@ -1,4 +1,4 @@
-.PHONY: create-structure install-dep install test-pytest test
+.PHONY: create-structure install-dep install test-pytest test build-app run
 
 create-structure:
 	mkdir -p src tests docs
@@ -15,3 +15,9 @@ test-pytest:
 	python3 -m pytest
 
 test: install-dep install test-pytest
+
+build-app:
+	docker build -t discount_service:dev ./
+
+run:
+	docker run --rm --name discount-service -p 8003:8000 discount_service:dev
