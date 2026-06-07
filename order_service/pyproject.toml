@@ -2,7 +2,7 @@
 name = "order-service"
 version = "0.0.1"
 description = "Application for serving user's oreders"
-authors = ["Artem Vesnin <artemvesnin@gmail.com>"]
+authors = ["Ivan Posokhov <iposohov10@gmail.com>"]
 license = "MIT"
 readme = "README.md"
 packages = [{ include = "app", from = "src" }]
