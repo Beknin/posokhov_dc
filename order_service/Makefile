@@ -1,4 +1,4 @@
-.PHONY: create-structure install-dep install test-pytest test
+.PHONY: create-structure install-dep install test-pytest test run build-app run-docker
 
 create-structure:
 	mkdir -p src tests docs
@@ -15,3 +15,13 @@ test-pytest:
 	python3 -m pytest
 
 test: install-dep install test-pytest
+
+run:
+	poetry install
+	poetry run uvicorn app.main:app --host 127.0.0.1 --port 8002
+
+build-app:
+	docker build -t product_service:dev ./
+
+run-docker:
+	docker run --rm --name order-service -p 8002:8000 order_service:dev
